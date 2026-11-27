@@ -1,0 +1,18 @@
+name: build app with Docker image
+
+on:
+    push:
+       branches: [main]
+    pull_request:
+       branches: [main]
+permissions:
+    contents: read
+jobs:
+        build:
+            runs-on: ubuntu-latest
+        
+            steps:
+                - name: check our respository
+                  uses: action/checkout@v4
+                - name: nopww build my Docker image
+                  run: docker build --tag devop activity:ci
